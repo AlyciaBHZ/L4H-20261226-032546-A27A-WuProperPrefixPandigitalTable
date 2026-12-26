@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Base two permits the list one then zero. Leading zero is excluded even when the other tests hold.",
+      "clause": "digits",
+      "conclusion": "The list represents a genuine b-digit numeral whose digits are all distinct.",
+      "definitions": "Permutation of range b requires each digit from zero through b minus one exactly once.",
+      "dependencies": "Length and digit bounds follow from the same permutation. They are not additional restrictions.",
+      "hypotheses": "The first digit cannot be zero. The permutation condition makes a missing first digit impossible.",
+      "nonvacuity": "The independent enumerator verified the binary numeral ten and rejected the reversal as a leading-zero list.",
+      "quantifiers": "The digit list has length b for every claimed base b at least two.",
+      "scope_and_credit": "This is the pandigital convention referenced in the definition and in A061845.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix evaluates to zero. For the first digit the expression evaluates to that digit.",
+      "clause": "read",
+      "conclusion": "The Lean expression gives exactly the usual left-to-right positional value.",
+      "definitions": "Mathlib ofDigits takes little-endian digits, so the reversed left prefix supplies the required order.",
+      "dependencies": "The pinned Nat.ofDigits equations give the reversal and fold justification.",
+      "hypotheses": "Appending a digit d to a prefix value P creates the new value b times P plus d.",
+      "nonvacuity": "For the supplied base-seven example the prefix two-zero evaluates to fourteen, consistent with the definition.",
+      "quantifiers": "Every nonempty prefix length refers to the same list in the chosen base.",
+      "scope_and_credit": "Wu's entry uses the ordinary meaning of a number formed from the first digits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For base two the sole constrained prefix has length one. The full numeral is never tested here.",
+      "clause": "prefix",
+      "conclusion": "Only nonempty proper prefixes must satisfy the test.",
+      "definitions": "The expression takes exactly the first i entries and reverses them for evaluation.",
+      "dependencies": "The last digit remains subject to the permutation requirement and the value formula only.",
+      "hypotheses": "The permutation has length b, so no requested prefix exceeds the available digits.",
+      "nonvacuity": "The first six prefixes of the base-seven example all satisfy the condition.",
+      "quantifiers": "The quantified length i satisfies one at most i and i at most b minus one.",
+      "scope_and_credit": "This matches the distinction drawn by Wu and Hasler between the two OEIS entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-one test is always true. The full-length test belongs only to A111456.",
+      "clause": "divides",
+      "conclusion": "Each required prefix is a multiple of its length in the same base as the full numeral.",
+      "definitions": "Natural divisibility gives the exact integer multiple relation rather than a real inequality.",
+      "dependencies": "The decimal replay accumulates each modular value in its decoded base.",
+      "hypotheses": "The tested length is positive, so the zero-divisor convention does not arise.",
+      "nonvacuity": "The example's length-six prefix is 35316, which is six times 5886.",
+      "quantifiers": "Every allowed prefix has its own required positive divisor equal to its length.",
+      "scope_and_credit": "The divisibility clause is stated in Wu's line five and implemented by the source generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero cannot appear since the first digit is nonzero and the list length is positive.",
+      "clause": "some",
+      "conclusion": "The statement counts distinct natural numbers, so repeated witnesses would not produce extra entries.",
+      "definitions": "The integer value is the left-to-right value of the entire b-digit list.",
+      "dependencies": "For any larger candidate base the minimum value increases, enabling a complete finite audit.",
+      "hypotheses": "The base is at least two and all digit and proper-prefix premises apply to the same witness.",
+      "nonvacuity": "The least possible value of a b-digit positive numeral is b to the power b minus one.",
+      "quantifiers": "The membership predicate ranges over every possible pair of a base and a digit list.",
+      "scope_and_credit": "The original title says some base. No one fixed base is silently substituted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first value is two, realized by binary ten. The positive value one cannot qualify.",
+      "clause": "first",
+      "conclusion": "Each entry is admitted, and no earlier competing value can be missing inside the cutoff.",
+      "definitions": "These numbers are natural values in decimal, even when their witnesses use other bases.",
+      "dependencies": "The initial source lines and the leading-zero exclusion provide the lower endpoint.",
+      "hypotheses": "All values in the batch use the same positional rule and merging convention as the full list.",
+      "nonvacuity": "The independent replay iterates all bases through nine and reproduces the first printed batch.",
+      "quantifiers": "The first numeric batch is the beginning of the explicit list of thirty-five distinct values.",
+      "scope_and_credit": "The beginning of the published list in revision thirty-one agrees with the deployed target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first boundary 44790 precedes 203367, and at the next 6996535 precedes 6996871.",
+      "clause": "middle",
+      "conclusion": "The middle batch continues the exact increasing order across its boundaries.",
+      "definitions": "The fixed numerals denote ordinary integers, while their base is recovered from length bounds.",
+      "dependencies": "Computed values for all small bases were merged in increasing intervals of possible magnitude.",
+      "hypotheses": "Each represented value must meet the entire proper-prefix rule in its witness base.",
+      "nonvacuity": "Both that exact sequence and the source's base-seven example at value 247215 were independently checked.",
+      "quantifiers": "The next printed batch supplies the middle entries of the ordered list.",
+      "scope_and_credit": "The values match the middle sequence-data line of the fixed revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The next two base-nine values are 315851332 and 354329140, both above the bound.",
+      "clause": "last",
+      "conclusion": "Every listed value qualifies and later generated values do not enter this bound.",
+      "definitions": "Its last number 306600196 is the bound in the closed Lean proposition.",
+      "dependencies": "The list ends at the same integer at which the pointwise membership test stops.",
+      "hypotheses": "The final batch is checked against the same permitted digit lists as all other values.",
+      "nonvacuity": "The direct enumeration reproduces all thirty-five values and these first two following values.",
+      "quantifiers": "The final printed batch supplies the last entries through position thirty-five.",
+      "scope_and_credit": "The right endpoint comes directly from the final printed data line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is inclusive, and zero is included in the domain and excluded by both predicates.",
+      "clause": "range",
+      "conclusion": "The equivalence certifies all values below the cutoff, including exclusions between printed entries.",
+      "definitions": "Membership in the fixed list is compared with the existential isWuNumber predicate.",
+      "dependencies": "The bound on b-digit magnitudes and the complete digit permutation search together establish coverage.",
+      "hypotheses": "Any possible witness base ten or larger requires a numeral at least one billion.",
+      "nonvacuity": "All bases two through nine were exhausted, yielding exactly thirty-seven values before applying the cutoff.",
+      "quantifiers": "The universal comparison covers every natural m at most 306600196 inclusive.",
+      "scope_and_credit": "This verifies the exact first thirty-five values from the pinned edition rather than a sample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e76e0c1e6d43f4242aa0156a039db6836c7f6228c1ff3b6aecff92a5df5ee2c2",
+  "repository": "lean4human/L4H-20261226-032546-A27A-WuProperPrefixPandigitalTable",
+  "reviewer_operation": "site-review-LCeiNcItTfTqhXryFJsnL4Tcs8LqBanNxcsGtF9Naaw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The printed sequence-data lines give exactly 35 values. I exhausted every digit permutation surviving the proper-prefix tests in bases two through nine and obtained 37 values. The first 35 agree exactly. The last two exceed the specified cutoff. Any base ten or larger yields a b-digit numeral at least one billion, so it cannot add another value below the cutoff. This finite classification certifies all inclusions and exclusions up to the stated last value.",
+  "source_digest": "f39f936af4b7b15f2d68ac786af66c993e17fda657f0bdae3f0d2e3569f28b38",
+  "target_id": "proposition"
+}
