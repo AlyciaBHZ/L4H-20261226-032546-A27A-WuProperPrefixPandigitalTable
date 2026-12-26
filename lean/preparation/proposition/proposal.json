@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Pandigitals in some base b",
+      "id": "digits",
+      "lean_fragment": "2 ≤ b ∧ ds.Perm (List.range b) ∧ ds.head? ≠ some 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number formed by the first i digits",
+      "id": "read",
+      "lean_fragment": "Nat.ofDigits b (ds.take i).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1 <= i <= b-1",
+      "id": "prefix",
+      "lean_fragment": "∀ i : ℕ, 1 ≤ i → i ≤ b - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is divisible by i",
+      "id": "divides",
+      "lean_fragment": "i ∣ wuPrefixValue b ds i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in some base b",
+      "id": "some",
+      "lean_fragment": "∃ b : ℕ, ∃ ds : List ℕ, wuDigits b ds ∧ m = wuPrefixValue b ds b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2,19,75,99,108,135,228,2102,8525,10535,13685,13710,26075,31835,44790,",
+      "id": "first",
+      "lean_fragment": "2,19,75,99,108,135,228,2102,8525,10535,13685,13710,26075,31835,44790,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "203367,247215,477543,518703,576495,620343,743823,3850399,6996535,",
+      "id": "middle",
+      "lean_fragment": "203367,247215,477543,518703,576495,620343,743823,3850399,6996535,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "6996871,6996920,7375543,8947631,11128712,12306056,78473956,89789620,156414388,222029284,306600196",
+      "id": "last",
+      "lean_fragment": "6996871,6996920,7375543,8947631,11128712,12306056,78473956,89789620,156414388,222029284,306600196",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "306600196",
+      "id": "range",
+      "lean_fragment": "∀ m : ℕ, m ≤ 306600196 → (isWuNumber m ↔ m ∈ wuInitial)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-07ca81919409b6fbdef1385477bfcd40357c80db",
+  "reading": {
+    "en": {
+      "contribution": "The initial list records every qualifying value through its final entry. The next two entries in the extended table still use base nine.",
+      "credit": "Chai Wah Wu supplied the initial values. Hans Havermann and Giovanni Resta give the extended table, crediting its first part to Wu.",
+      "motivation": "When the last digit is free, even a number ending in a nonzero digit can pass. Which values appear first across all bases?",
+      "statement": "The first $35$ distinct positive integers that are pandigital in some base and whose nonempty proper prefixes are divisible by their lengths in that base are, in increasing order,\n\n$2, 19, 75, 99, 108$  \n$135, 228, 2102, 8525, 10535$  \n$13685, 13710, 26075, 31835, 44790$  \n$203367, 247215, 477543, 518703, 576495$  \n$620343, 743823, 3850399, 6996535, 6996871$  \n$6996920, 7375543, 8947631, 11128712, 12306056$  \n$78473956, 89789620, 156414388, 222029284, 306600196$",
+      "title": "The first thirty-five pandigital numbers with divisible proper prefixes"
+    },
+    "zh": {
+      "contribution": "初始表列出截至末项的全部合格数。附表接下来的两项仍然使用九进制。",
+      "credit": "Chai Wah Wu 列出了初始项。Hans Havermann 与 Giovanni Resta 提供了更长的附表，注明前段来自 Wu。",
+      "motivation": "末位免检时，末位非零的数也可能合格。合并所有进制后，最小的这些数是什么？",
+      "statement": "在某个进制中恰用每个数码一次且每个非空真前缀都能被其长度整除的正整数，去重后从小到大排列，前 $35$ 项依次如下。\n\n$2, 19, 75, 99, 108$  \n$135, 228, 2102, 8525, 10535$  \n$13685, 13710, 26075, 31835, 44790$  \n$203367, 247215, 477543, 518703, 576495$  \n$620343, 743823, 3850399, 6996535, 6996871$  \n$6996920, 7375543, 8947631, 11128712, 12306056$  \n$78473956, 89789620, 156414388, 222029284, 306600196$",
+      "title": "各非空真前缀均能被长度整除的前三十五个全数字数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-032546-A27A-WuProperPrefixPandigitalTable",
+  "review_scope": {
+    "boundary_cases": "Inputs include base two, internal zero digits and all permissible final digits. The upper bound includes the last listed value. The table is ordered by numerical value across bases.",
+    "correspondence": {
+      "conclusion": "At or below the last displayed entry, membership in the list is equivalent to having a qualifying expansion.",
+      "correspondence": "The existential predicate relates a number to the value of the entire digit permutation. The equivalence asserts inclusion of all listed numbers and exclusion of all others up to the cutoff. The constants in the list are distinct and strictly increasing.",
+      "definitions": "Use a natural base at least two and a permutation of all digits from zero through one less than the base, with the first entry nonzero. Read a prefix from the most significant digit. Reverse it for the units first convention of Nat.ofDigits. Test each nonempty prefix except the full number.",
+      "hypotheses": "Let $b\\ge2$ be an integer. Arrange the digits $0,1,\\ldots,b-1$ in a list $d_1,\\ldots,d_b$, each used exactly once, with $d_1\\ne0$. Read from the left in base $b$, setting $P_0=0$ and $P_i=bP_{i-1}+d_i$. Require $i\\mid P_i$ for $1\\le i\\le b-1$. The value is $P_b$. There is no divisibility test at $i=b$.",
+      "reviewer": "site-review-LCeiNcItTfTqhXryFJsnL4Tcs8LqBanNxcsGtF9Naaw",
+      "scope": "Inputs include base two, internal zero digits and all permissible final digits. The upper bound includes the last listed value. The table is ordered by numerical value across bases.",
+      "source_statement": "The first $35$ distinct positive integers that are pandigital in some base and whose nonempty proper prefixes are divisible by their lengths in that base are, in increasing order,\n\n$2, 19, 75, 99, 108$  \n$135, 228, 2102, 8525, 10535$  \n$13685, 13710, 26075, 31835, 44790$  \n$203367, 247215, 477543, 518703, 576495$  \n$620343, 743823, 3850399, 6996535, 6996871$  \n$6996920, 7375543, 8947631, 11128712, 12306056$  \n$78473956, 89789620, 156414388, 222029284, 306600196$"
+    },
+    "dependencies": "Lists of natural digits, permutations, prefixes, positional notation and natural divisibility.",
+    "domains": "Use a natural base at least two and a permutation of all digits from zero through one less than the base, with the first entry nonzero. Read a prefix from the most significant digit. Reverse it for the units first convention of Nat.ofDigits. Test each nonempty prefix except the full number.",
+    "nonvacuity": "The base seven example starts with two and ends with three. The table includes three valid permutations in base sixteen. Even bases above the boundary include eighteen and twenty, with nonempty sets of permutations before imposing divisibility.",
+    "preparer": "site-publication-07ca81919409b6fbdef1385477bfcd40357c80db",
+    "reviewer": "site-review-LCeiNcItTfTqhXryFJsnL4Tcs8LqBanNxcsGtF9Naaw",
+    "source_sha256": "f39f936af4b7b15f2d68ac786af66c993e17fda657f0bdae3f0d2e3569f28b38",
+    "target_digest": "fe1710ebaba785292a261029ddbc2b72165e6c112075115439b65526546a3b22"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "Chai Wah Wu, OEIS A256112, revision thirty one, lines two through five, the first thirty five values and their definition.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu supplied the initial values. Hans Havermann and Giovanni Resta give the extended table, crediting its first part to Wu.",
+    "revision": "07ca81919409b6fbdef1385477bfcd40357c80db",
+    "sha256": "f39f936af4b7b15f2d68ac786af66c993e17fda657f0bdae3f0d2e3569f28b38"
+  },
+  "source_digest": "f39f936af4b7b15f2d68ac786af66c993e17fda657f0bdae3f0d2e3569f28b38",
+  "sources": {
+    "README.md": {
+      "sha256": "f39f936af4b7b15f2d68ac786af66c993e17fda657f0bdae3f0d2e3569f28b38"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.List.Perm.Basic\n\ndef wuPrefixValue (b : ℕ) (ds : List ℕ) (i : ℕ) : ℕ :=\n  Nat.ofDigits b (ds.take i).reverse\n\ndef wuDigits (b : ℕ) (ds : List ℕ) : Prop :=\n  2 ≤ b ∧ ds.Perm (List.range b) ∧ ds.head? ≠ some 0 ∧\n  ∀ i : ℕ, 1 ≤ i → i ≤ b - 1 → i ∣ wuPrefixValue b ds i\n\ndef isWuNumber (m : ℕ) : Prop :=\n  ∃ b : ℕ, ∃ ds : List ℕ, wuDigits b ds ∧ m = wuPrefixValue b ds b\n\ndef wuInitial : List ℕ :=\n  [2,19,75,99,108,135,228,2102,8525,10535,13685,13710,26075,31835,44790,\n   203367,247215,477543,518703,576495,620343,743823,3850399,6996535,\n   6996871,6996920,7375543,8947631,11128712,12306056,78473956,89789620,156414388,222029284,306600196]\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, m ≤ 306600196 → (isWuNumber m ↔ m ∈ wuInitial)\n",
+    "state": "preparing",
+    "target_digest": "fe1710ebaba785292a261029ddbc2b72165e6c112075115439b65526546a3b22"
+  },
+  "target_id": "proposition"
+}

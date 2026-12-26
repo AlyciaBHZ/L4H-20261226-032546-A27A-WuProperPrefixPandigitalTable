@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "fe1710ebaba785292a261029ddbc2b72165e6c112075115439b65526546a3b22",
-      "source": {
-        "revision": "07ca81919409b6fbdef1385477bfcd40357c80db",
-        "path": "README.md",
-        "sha256": "f39f936af4b7b15f2d68ac786af66c993e17fda657f0bdae3f0d2e3569f28b38",
-        "authors": [
-          "Chai Wah Wu"
-        ],
-        "locator": "Chai Wah Wu, OEIS A256112, revision thirty one, lines two through five, the first thirty five values and their definition.",
-        "prior_credit": "Chai Wah Wu supplied the initial values. Hans Havermann and Giovanni Resta give the extended table, crediting its first part to Wu."
-      },
       "reading": {
         "en": {
           "statement": "The first $35$ distinct positive integers that are pandigital in some base and whose nonempty proper prefixes are divisible by their lengths in that base are, in increasing order,\n\n$2, 19, 75, 99, 108$  \n$135, 228, 2102, 8525, 10535$  \n$13685, 13710, 26075, 31835, 44790$  \n$203367, 247215, 477543, 518703, 576495$  \n$620343, 743823, 3850399, 6996535, 6996871$  \n$6996920, 7375543, 8947631, 11128712, 12306056$  \n$78473956, 89789620, 156414388, 222029284, 306600196$",
@@ -35,7 +23,43 @@
           "title": "各非空真前缀均能被长度整除的前三十五个全数字数",
           "value": "初始表列出截至末项的全部合格数。附表接下来的两项仍然使用九进制。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Inputs include base two, internal zero digits and all permissible final digits. The upper bound includes the last listed value. The table is ordered by numerical value across bases.",
+        "correspondence": {
+          "conclusion": "At or below the last displayed entry, membership in the list is equivalent to having a qualifying expansion.",
+          "correspondence": "The existential predicate relates a number to the value of the entire digit permutation. The equivalence asserts inclusion of all listed numbers and exclusion of all others up to the cutoff. The constants in the list are distinct and strictly increasing.",
+          "definitions": "Use a natural base at least two and a permutation of all digits from zero through one less than the base, with the first entry nonzero. Read a prefix from the most significant digit. Reverse it for the units first convention of Nat.ofDigits. Test each nonempty prefix except the full number.",
+          "hypotheses": "Let $b\\ge2$ be an integer. Arrange the digits $0,1,\\ldots,b-1$ in a list $d_1,\\ldots,d_b$, each used exactly once, with $d_1\\ne0$. Read from the left in base $b$, setting $P_0=0$ and $P_i=bP_{i-1}+d_i$. Require $i\\mid P_i$ for $1\\le i\\le b-1$. The value is $P_b$. There is no divisibility test at $i=b$.",
+          "reviewer": "site-review-LCeiNcItTfTqhXryFJsnL4Tcs8LqBanNxcsGtF9Naaw",
+          "scope": "Inputs include base two, internal zero digits and all permissible final digits. The upper bound includes the last listed value. The table is ordered by numerical value across bases.",
+          "source_statement": "The first $35$ distinct positive integers that are pandigital in some base and whose nonempty proper prefixes are divisible by their lengths in that base are, in increasing order,\n\n$2, 19, 75, 99, 108$  \n$135, 228, 2102, 8525, 10535$  \n$13685, 13710, 26075, 31835, 44790$  \n$203367, 247215, 477543, 518703, 576495$  \n$620343, 743823, 3850399, 6996535, 6996871$  \n$6996920, 7375543, 8947631, 11128712, 12306056$  \n$78473956, 89789620, 156414388, 222029284, 306600196$"
+        },
+        "dependencies": "Lists of natural digits, permutations, prefixes, positional notation and natural divisibility.",
+        "domains": "Use a natural base at least two and a permutation of all digits from zero through one less than the base, with the first entry nonzero. Read a prefix from the most significant digit. Reverse it for the units first convention of Nat.ofDigits. Test each nonempty prefix except the full number.",
+        "evidence": {
+          "audit_sha256": "e6247a9f88b1fe9f5b98586c3c825c8d4eaabe57844504508057c0d3402520b0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e76e0c1e6d43f4242aa0156a039db6836c7f6228c1ff3b6aecff92a5df5ee2c2"
+        },
+        "nonvacuity": "The base seven example starts with two and ends with three. The table includes three valid permutations in base sixteen. Even bases above the boundary include eighteen and twenty, with nonempty sets of permutations before imposing divisibility.",
+        "preparer": "site-publication-07ca81919409b6fbdef1385477bfcd40357c80db",
+        "reviewer": "site-review-LCeiNcItTfTqhXryFJsnL4Tcs8LqBanNxcsGtF9Naaw",
+        "source_sha256": "f39f936af4b7b15f2d68ac786af66c993e17fda657f0bdae3f0d2e3569f28b38",
+        "target_digest": "fe1710ebaba785292a261029ddbc2b72165e6c112075115439b65526546a3b22"
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "Chai Wah Wu, OEIS A256112, revision thirty one, lines two through five, the first thirty five values and their definition.",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu supplied the initial values. Hans Havermann and Giovanni Resta give the extended table, crediting its first part to Wu.",
+        "revision": "07ca81919409b6fbdef1385477bfcd40357c80db",
+        "sha256": "f39f936af4b7b15f2d68ac786af66c993e17fda657f0bdae3f0d2e3569f28b38"
+      },
+      "state": "ready",
+      "target_digest": "fe1710ebaba785292a261029ddbc2b72165e6c112075115439b65526546a3b22"
     }
   }
 }
