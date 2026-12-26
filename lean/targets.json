@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-032546-A27A-WuProperPrefixPandigitalTable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "fe1710ebaba785292a261029ddbc2b72165e6c112075115439b65526546a3b22",
+      "source": {
+        "revision": "07ca81919409b6fbdef1385477bfcd40357c80db",
+        "path": "README.md",
+        "sha256": "f39f936af4b7b15f2d68ac786af66c993e17fda657f0bdae3f0d2e3569f28b38",
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "Chai Wah Wu, OEIS A256112, revision thirty one, lines two through five, the first thirty five values and their definition.",
+        "prior_credit": "Chai Wah Wu supplied the initial values. Hans Havermann and Giovanni Resta give the extended table, crediting its first part to Wu."
+      },
+      "reading": {
+        "en": {
+          "statement": "The first $35$ distinct positive integers that are pandigital in some base and whose nonempty proper prefixes are divisible by their lengths in that base are, in increasing order,\n\n$2, 19, 75, 99, 108$  \n$135, 228, 2102, 8525, 10535$  \n$13685, 13710, 26075, 31835, 44790$  \n$203367, 247215, 477543, 518703, 576495$  \n$620343, 743823, 3850399, 6996535, 6996871$  \n$6996920, 7375543, 8947631, 11128712, 12306056$  \n$78473956, 89789620, 156414388, 222029284, 306600196$",
+          "title": "The first thirty-five pandigital numbers with divisible proper prefixes",
+          "value": "The initial list records every qualifying value through its final entry. The next two entries in the extended table still use base nine."
+        },
+        "zh": {
+          "statement": "在某个进制中恰用每个数码一次且每个非空真前缀都能被其长度整除的正整数，去重后从小到大排列，前 $35$ 项依次如下。\n\n$2, 19, 75, 99, 108$  \n$135, 228, 2102, 8525, 10535$  \n$13685, 13710, 26075, 31835, 44790$  \n$203367, 247215, 477543, 518703, 576495$  \n$620343, 743823, 3850399, 6996535, 6996871$  \n$6996920, 7375543, 8947631, 11128712, 12306056$  \n$78473956, 89789620, 156414388, 222029284, 306600196$",
+          "title": "各非空真前缀均能被长度整除的前三十五个全数字数",
+          "value": "初始表列出截至末项的全部合格数。附表接下来的两项仍然使用九进制。"
+        }
+      }
+    }
+  }
 }
